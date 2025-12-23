@@ -1,0 +1,42 @@
+{
+    "name": "TF-Azure-Lab",
+    "image": "mcr.microsoft.com/devcontainers/base:debian-12", // Slimmer than full Ubuntu
+    "runArgs": [
+        "--name",
+        "terraform-lab-container"
+    ],
+    "containerEnv": {
+        "ARM_SUBSCRIPTION_ID": "c80bcbb8-b304-45c7-9a1d-21a890f75b46" // AZ-900
+    },
+    "features": {
+        "ghcr.io/devcontainers/features/terraform:1": {
+            "version": "latest"
+        },
+        "ghcr.io/devcontainers/features/azure-cli:1": {
+            "version": "latest"
+        },
+        "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {
+            "version": "latest",
+            "installMinikube": false,
+            "installHelm": true
+        }
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "hashicorp.terraform",
+                "ms-vscode.azurecli"
+            ],
+            "settings": {
+                "terraform.languageServer.enable": true,
+                "[terraform]": {
+                    "editor.formatOnSave": true,
+                    "editor.codeActionsOnSave": {
+                        "source.fixAll": "explicit"
+                    }
+                }
+            }
+        }
+    },
+    "postCreateCommand": "bash .devcontainer/setup.sh"
+}
